@@ -14,6 +14,7 @@ app.use(express.json());
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
 
+
 app.get("/api/pokemon/:name", async (req, res) => {
   try {
     const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${req.params.name}`);
