@@ -6,14 +6,14 @@ const Auth = () => {
     const[password,setPassword]=useState('')
 
     const handleSignUp= async () => {
-        const {data,error}=await supabase.auth.signUP({email,password})
+        const {data,error}=await supabase.auth.signUp({email,password})
         if (error) console.error(error)
         else console.log("signed up:",data)
     }
     const handleSignIn=async()=>{
         const {data,error}=await supabase.auth.signInWithPassword({email,password})
-        if (error) console.error(error)
-        else console.log("signed in:",data)
+        if(error){ console.error(error)}
+        else{console.log("signed in:",data.user.id); localStorage.setItem("uuid", data.user.id)}
     }
     return(
         <div>
